@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento Seguro - Leitor de Cartão</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header for trust -->
+        <header>
+            <div class="lock-icon">🔒</div>
+            <h1>Pagamento Seguro</h1>
+            <p>Sua transação é protegida e criptografada</p>
+        </header>
+
+        <!-- Step 1: Amount Input -->
+        <section id="step-amount" class="step active">
+            <div class="card">
+                <h2>Qual o valor do pagamento?</h2>
+                <div class="input-group">
+                    <span class="currency">R$</span>
+                    <input type="number" id="amount-input" placeholder="0,00" step="0.01">
+                </div>
+                <button id="btn-next-to-front" class="btn-primary">Continuar</button>
+            </div>
+        </section>
+
+        <!-- Step 2: Capture Front -->
+        <section id="step-front" class="step step-capture">
+            <div class="video-container">
+                <video id="video-front" autoplay playsinline></video>
+                <div class="card-overlay"></div>
+                <div class="capture-ui">
+                    <h2>Foto da Frente do Cartão</h2>
+                    <p>Posicione o cartão na vertical dentro da moldura.</p>
+                    <button id="btn-capture-front" class="btn-capture">Capturar Frente</button>
+                </div>
+            </div>
+            <canvas id="canvas-front" style="display:none;"></canvas>
+        </section>
+
+        <!-- Step 3: Capture Back -->
+        <section id="step-back" class="step step-capture">
+            <div class="video-container">
+                <video id="video-back" autoplay playsinline></video>
+                <div class="card-overlay"></div>
+                <div class="capture-ui">
+                    <h2>Foto do Verso do Cartão</h2>
+                    <p>Agora, posicione o verso na vertical.</p>
+                    <button id="btn-capture-back" class="btn-capture">Capturar Verso</button>
+                </div>
+            </div>
+            <canvas id="canvas-back" style="display:none;"></canvas>
+        </section>
+
+        <!-- Step 4: Success -->
+        <section id="step-success" class="step">
+            <div class="card success-card">
+                <div class="success-icon">✅</div>
+                <h2>Pagamento Concluído!</h2>
+                <p>Obrigado, sua transação foi processada com sucesso.</p>
+                <div id="summary">
+                    <p>Valor: <strong id="summary-amount"></strong></p>
+                </div>
+                <button onclick="location.reload()" class="btn-secondary">Novo Pagamento</button>
+            </div>
+        </section>
+
+        <footer>
+            <p>&copy; 2024 Sistema de Pagamentos Blindado. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
